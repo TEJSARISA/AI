@@ -1,0 +1,16 @@
+We are hiring a Python Developer to build an AI-powered recruiting platform.
+
+Responsibilities:
+- Develop backend services using Python and Flask.
+- Build and maintain REST APIs for resume parsing and candidate matching.
+- Work with SQL and PostgreSQL databases.
+- Collaborate with frontend engineers and product managers in an Agile team.
+- Improve resume screening accuracy using NLP and machine learning techniques.
+- Deploy services using AWS, Docker, and CI/CD workflows.
+
+Requirements:
+- 3+ years of software development experience.
+- Strong knowledge of Python, Flask, SQL, PostgreSQL, and Git.
+- Experience with NLP, Scikit-learn, and data analysis.
+- Familiarity with testing, communication, and problem solving.
+- Nice to have: React, OpenAI API, and Linux.

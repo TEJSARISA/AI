@@ -1,0 +1,27 @@
+Aarav Sharma
+Software Engineer
+Bengaluru, India
+aarav.sharma@email.com
+
+Summary
+Python-focused software engineer with 4+ years of experience building internal tools, analytics dashboards, and workflow automation products. Strong background in Flask, React, SQL, scikit-learn, NLP prototypes, and REST API development.
+
+Experience
+Software Engineer | BrightHire Labs | 2022-Present
+- Built a resume screening dashboard using Flask, React, and PostgreSQL for 25+ recruiters.
+- Improved report generation speed by 35% by optimizing SQL queries and API response handling.
+- Shipped REST APIs for candidate search, profile scoring, and recruiter analytics.
+- Collaborated with product and design teams in an Agile sprint workflow.
+
+Associate Software Engineer | DataVista | 2020-2022
+- Created automation scripts in Python to clean hiring pipeline data and cut manual effort by 40%.
+- Developed analytics features with Pandas, NumPy, and Excel exports for HR stakeholders.
+- Wrote unit tests with pytest and managed code through Git-based pull requests.
+
+Projects
+AI Resume Matcher
+- Built a prototype that compared resumes with job descriptions using TF-IDF, cosine similarity, and NLP keyword extraction.
+- Added recommendation logic to highlight missing skills and improve ATS alignment.
+
+Skills
+Python, Flask, React, JavaScript, HTML, CSS, SQL, PostgreSQL, Git, REST APIs, Pandas, NumPy, Scikit-learn, NLP, Agile, Testing, Communication

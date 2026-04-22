@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+    <main class="page">
+        <section class="hero card">
+            <p class="eyebrow">AI Resume Analyzer</p>
+            <h1>See how well your resume matches the job <span class="hero-highlight">before you apply</span>.</h1>
+            <p class="hero-copy">
+                Upload your resume, paste the target role, and get a professional ATS score, skill-gap analysis,
+                and a tailored draft you can review before downloading.
+            </p>
+        </section>
+
+        <section class="card form-card">
+            <form id="analyzer-form" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div class="panel">
+                        <h2>1. Upload Resume</h2>
+                        <label class="upload-box" for="resume">
+                            <input id="resume" name="resume" type="file" accept=".pdf,.txt">
+                            <span class="upload-title">Choose resume file</span>
+                            <span class="upload-copy">Upload a PDF or TXT resume.</span>
+                        </label>
+                        <p id="file-name" class="helper-text">No file selected yet.</p>
+                    </div>
+
+                    <div class="panel">
+                        <h2>2. Paste Job Profile</h2>
+                        <label for="job_description" class="field-label">Job profile / job description</label>
+                        <textarea
+                            id="job_description"
+                            name="job_description"
+                            rows="12"
+                            placeholder="Paste the job profile here..."
+                            required
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="consent-row">
+                    <label class="checkbox-row" for="allow_resume_rewrite">
+                        <input id="allow_resume_rewrite" name="allow_resume_rewrite" type="checkbox">
+                        <span>I give permission to generate a tailored resume draft with job-matching details and keywords.</span>
+                    </label>
+                    <p class="helper-text">
+                        When enabled, the app checks the uploaded resume, adds role-aligned details where appropriate, and shows ATS score before and after.
+                    </p>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" id="analyze-button" class="button button-primary">Analyze Resume</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="results-section" class="results-section" hidden>
+            <div class="results-head">
+                <div>
+                    <p class="eyebrow">Result</p>
+                    <h2>Resume Match Analysis</h2>
+                </div>
+                <p id="source-name" class="helper-text"></p>
+            </div>
+
+            <div class="score-grid">
+                <article class="card score-card">
+                    <p class="score-label">ATS Score Before</p>
+                    <div id="resume-score" class="score-value">0</div>
+                    <p id="score-band" class="score-band">Needs Work</p>
+                    <div class="progress-track">
+                        <div id="resume-score-bar" class="progress-bar"></div>
+                    </div>
+                    <div class="score-meta-grid">
+                        <div class="meta-row">
+                            <span>Skill Match</span>
+                            <strong id="skill-match">0%</strong>
+                        </div>
+                        <div class="meta-row">
+                            <span>Semantic Match</span>
+                            <strong id="alignment-score">0%</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article id="after-score-card" class="card score-card" hidden>
+                    <p class="score-label">ATS Score After</p>
+                    <div id="after-score" class="score-value">0</div>
+                    <p id="after-score-band" class="score-band">Needs Work</p>
+                    <div class="progress-track">
+                        <div id="after-score-bar" class="progress-bar"></div>
+                    </div>
+                    <div class="meta-row">
+                        <span>Improvement</span>
+                        <strong id="score-improvement">0</strong>
+                    </div>
+                </article>
+            </div>
+
+            <div class="results-grid">
+                <article class="card">
+                    <h3>Matching Skills</h3>
+                    <div id="matched-skills" class="tag-list"></div>
+                </article>
+
+                <article class="card">
+                    <h3>Missing Skills</h3>
+                    <div id="missing-skills" class="tag-list"></div>
+                </article>
+
+                <article class="card">
+                    <h3>Matching Suggestions</h3>
+                    <ul id="suggestions" class="bullet-list"></ul>
+                </article>
+
+                <article class="card summary-card">
+                    <h3>ATS Breakdown</h3>
+                    <div id="ats-breakdown" class="breakdown-list"></div>
+                </article>
+
+                <article class="card summary-card">
+                    <h3>Analysis Summary</h3>
+                    <p id="analysis-summary" class="summary-copy"></p>
+                </article>
+
+                <article class="card summary-card">
+                    <h3>Road To 90+</h3>
+                    <p id="roadmap-gap" class="helper-text"></p>
+                    <div class="roadmap-columns">
+                        <div>
+                            <p class="score-label">Priority Actions</p>
+                            <ul id="roadmap-actions" class="bullet-list"></ul>
+                        </div>
+                        <div>
+                            <p class="score-label">Quick Wins</p>
+                            <ul id="roadmap-quick-wins" class="bullet-list"></ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article id="download-card" class="card download-card" hidden>
+                    <div class="download-head">
+                        <div>
+                            <h3>Improved Resume Draft</h3>
+                            <p id="improved-summary" class="helper-text"></p>
+                        </div>
+                        <button id="download-improved-resume" type="button" class="button">Download Resume</button>
+                    </div>
+                    <pre id="improved-preview" class="preview-box"></pre>
+                </article>
+            </div>
+        </section>
+
+        <div id="status-banner" class="status-banner" aria-live="polite"></div>
+    </main>
+</body>
+</html>
